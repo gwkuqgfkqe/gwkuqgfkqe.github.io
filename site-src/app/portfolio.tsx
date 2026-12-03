@@ -68,7 +68,7 @@ export default function Portfolio() {
         <ul><li>Brown University Pathway to Ph.D. Summer Research Stipend · 2026</li>
           <li>IEEE SMC Student and Young Professional Travel Grant · 2026</li>
           <li>Excellent Bachelor’s Degree Project, Sun Yat-sen University · 2024</li>
-          <li>Invited reviewer for ICASSP (2026) and ICME (2025, 2026).</li></ul>
+          <li>Invited reviewer for <em>Journal of Neural Engineering</em> (2026), ICASSP (2026), and ICME (2025, 2026).</li></ul>
         <p>Outside research, I’m a National Class I swimmer in China. I placed first in the 200 m freestyle at the 2020 National Swimming Specialized Admission Exam.</p>
       </div>
     </section>

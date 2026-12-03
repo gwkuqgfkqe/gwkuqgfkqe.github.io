@@ -92,13 +92,17 @@
       "title": "NeuroScribe: Dynamics-Inspired Motion-Primitive Decoding for EEG-to-Trajectory Decoding",
       "year": 2026,
       "group": "Published & accepted",
-      "venue": "IEEE International Conference on Systems, Man, and Cybernetics (SMC) · accepted",
+      "venue": "IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
       "authors": [
         "Du, Z.",
         "Qu, Z.",
         "Lai, Z."
       ],
       "links": [
+        {
+          "label": "Paper",
+          "href": "https://ieeexplore.ieee.org/abstract/document/11788140"
+        },
         {
           "label": "Code",
           "href": "https://github.com/gwkuqgfkqe/neuro-scribe"
@@ -139,12 +143,12 @@
       ],
       "links": [
         {
-          "label": "Code",
-          "href": "https://github.com/gwkuqgfkqe/Spatio-temporal-frequency-domain-feature-fusion-encoder"
-        },
-        {
           "label": "Paper",
           "href": "https://ieeexplore.ieee.org/abstract/document/10889278"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/gwkuqgfkqe/Spatio-temporal-frequency-domain-feature-fusion-encoder"
         }
       ],
       "project": "stfenc"
