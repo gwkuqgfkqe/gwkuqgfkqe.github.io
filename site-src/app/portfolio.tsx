@@ -1,7 +1,6 @@
 import ProfileIntro from './profile-intro';
 import SectionContents from './section-contents';
 import './homepage.css';
-import BrainFigure from './brain-figure';
 import PublicationList from './publication-list';
 import ResearchDetails from './research-details';
 import { education, experience, honors, projects, skills } from './content';
@@ -64,10 +63,6 @@ export default function Portfolio() {
           <dl className="skill-list">{skills.map(skill => <div key={skill.name}>
             <dt>{skill.name}</dt><dd>{skill.items}</dd>
           </div>)}</dl>
-        </section>
-        <section id="brain" className="chapter brain-section">
-          <header className="chapter-heading"><h2>Interactive brain</h2></header>
-          <BrainFigure />
         </section>
       </div>
     </div>

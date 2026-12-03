@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 const sections = [
   ['about', 'About'], ['swimming', 'Competitive swimming'], ['education', 'Education'],
   ['research', 'Research'], ['publications', 'Publications'],
-  ['recognition', 'Honors & service'], ['skills', 'Skills'], ['brain', 'Interactive brain'],
+  ['recognition', 'Honors & service'], ['skills', 'Skills'],
 ];
 
 export default function SectionContents() {

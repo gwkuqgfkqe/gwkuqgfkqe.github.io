@@ -84,7 +84,6 @@ img {display:block;max-width:100%}
 .awards ul {padding-left:20px;list-style:disc}
 .awards li {margin-bottom:3px}
 .awards p {margin-top:11px}
-.brain-section {padding-bottom:22px}
 .cortex-figure {width:min(100%,480px)}
 .cortex-plate {aspect-ratio:3/2;display:grid;place-items:center}
 .cortex-plate img {height:100%;width:100%;object-fit:contain}
