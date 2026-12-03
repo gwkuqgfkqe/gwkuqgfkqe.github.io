@@ -36,28 +36,33 @@ img {display:block;max-width:100%}
 .profile-text p + p {margin-top:10px}
 .portrait {display:block;margin-inline:6px}
 .portrait img {aspect-ratio:1;border-radius:50%;width:100%;height:auto}
-.profile-links,.research-links,.page-contents,.paper-links {display:flex;align-items:baseline;flex-wrap:wrap}
+.profile-links,.page-contents,.paper-links {display:flex;align-items:baseline;flex-wrap:wrap}
 .profile-links {justify-content:center;margin-top:15px}
-.profile-links a + a::before,.research-links a + a::before {content:'/';display:inline-block;color:#777;margin-inline:9px}
+.profile-links a + a::before {content:'/';display:inline-block;color:#777;margin-inline:9px}
 .page-contents {margin:2px 16px 0;padding:8px 0 9px;border-block:1px solid var(--line);gap:4px 23px;font-size:15px}
 .chapter {padding:24px 16px 0}
 .chapter-heading {margin-bottom:13px}
-.research-entry {display:grid;grid-template-columns:162px minmax(0,1fr);column-gap:22px;align-items:center;padding:10px 0 14px}
-.research-entry + .research-entry {margin-top:6px}
-.research-image {display:block;line-height:0}
-.research-image img {width:100%;height:auto;aspect-ratio:1.6;object-fit:contain}
-.research-info h3,.paper h3 {font-size:16.5px}
-.research-institution,.research-venue,.research-links,.authors,.paper-venue,.paper-links {font-size:15px}
-.research-venue,.paper-venue {line-height:1.45}
-.research-links a + a::before {margin-inline:6px}
-.research-summary {margin-top:5px;font-size:15.5px}
-.more-research {font-size:15px;margin-top:8px}
-.more-research summary {list-style-position:inside}
-.more-research ul {list-style:none;padding:4px 0}
-.more-research li {padding:5px 0}
-.more-research li span {display:inline-block;color:var(--muted);margin-left:8px;font-size:14px}
+.research-heading,.appointment-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 14px}
+.research-heading button {padding:3px 0;color:var(--link);font-size:14px}
+.research-heading button:hover {text-decoration:underline}
+.group-title {font-size:18px;font-weight:400;line-height:1.35;border-bottom:1px solid var(--line);padding-bottom:5px}
+.research-period + .research-period,.paper-group {margin-top:22px}
+.research-appointment {margin:16px 0 22px}
+.appointment-heading h4 {font-weight:700;font-size:17px;line-height:1.35}
+.appointment-heading span,.mentor,.role {color:var(--muted);font-size:14px}
+.research-entry {padding-top:11px}
+.research-entry h5,.paper h4 {font-size:16.5px;font-weight:700;line-height:1.38}
+.research-entry p {font-size:15.5px;line-height:1.48;margin:2px 0}
+.research-entry summary {font-size:14px;width:fit-content}
+.research-points {padding-left:20px;list-style:disc;margin:8px 0 12px;font-size:15px}
+.research-points li + li {margin-top:5px}
+.authors,.paper-venue,.paper-links {font-size:15px}
+.paper-venue {line-height:1.45}
+.skill-list {font-size:15px}
+.skill-list div + div {margin-top:9px}
+.skill-list dt {font-weight:700}
 .pub-controls,.pub-tabs {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px}
-.pub-controls {justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:7px}
+.pub-controls {justify-content:space-between;padding-bottom:0}
 .pub-tabs button,.view-options button {border:0;background:transparent;padding:3px 0;color:var(--link);font-size:14px}
 .pub-tabs button[aria-pressed=true],.view-options button[aria-pressed=true] {font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pub-controls select {color:var(--muted);font-size:14px;border:1px solid var(--line);padding:2px 4px;background:white}
@@ -131,10 +136,6 @@ img {display:block;max-width:100%}
   .profile-links {justify-content:flex-start;margin-top:10px}
   .page-contents {margin:0;gap:3px 16px}
   .chapter {padding:23px 0 0}
-  .research-entry {grid-template-columns:102px minmax(0,1fr);gap:12px;align-items:start}
-  .research-image {padding-top:5px}
-  .research-info h3 {font-size:16px}
-  .research-summary,.research-institution,.research-venue,.research-links {font-size:15px}
   .paper {gap:9px}
   .appointments article {display:block}
   .header-inner {padding:10px 0;position:relative}
@@ -145,7 +146,6 @@ img {display:block;max-width:100%}
   .site-footer>a:last-child {margin-left:0}
 }
 @media(max-width:410px) {
-  .research-entry {grid-template-columns:80px minmax(0,1fr);gap:10px}
   .page-contents {gap:3px 11px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}

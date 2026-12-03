@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function Layout({children}: {children: React.ReactNode}) {
   const person = {'@context':'https://schema.org','@type':'Person',name:profile.name,
-    url:siteOrigin(),email:'mailto:'+profile.email,sameAs:[profile.github,profile.scholar,profile.linkedin],
+    url:siteOrigin(),email:'mailto:'+profile.email,sameAs:[profile.github,profile.linkedin],
     affiliation:[{'@type':'Organization',name:'Brown University'},{'@type':'Organization',name:'BrainGate'}]};
   return <html lang="en"><body><SiteHeader/>{children}<SiteFooter/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(person).replace(/</g,'\\u003c')}}/>

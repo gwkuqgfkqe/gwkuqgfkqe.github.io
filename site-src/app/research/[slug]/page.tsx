@@ -27,14 +27,18 @@ export default async function ProjectPage({ params }: Props) {
     <p className="affiliation">{project.institution}</p><h1>{project.name}</h1>
     <p className="detail-lead">{project.summary}</p>
     {project.paragraphs.map(([title, text]) => <section className="prose-section" key={title}><h2>{title}</h2><p>{text}</p></section>)}
+    {project.paragraphs.length === 0 && <section className="prose-section">
+      <h2>Methods and results</h2>
+      <ul className="research-points">{project.bullets.map(line => <li key={line}>{line}</li>)}</ul>
+    </section>}
     {project.id === 'neural-drift' && <AlignmentDemo />}
-    <section className="prose-section resources"><h2>Related work</h2>
+    {project.resources.length > 0 && <section className="prose-section resources"><h2>Related work</h2>
       {project.resources.map(id => {
         const item = publications.find(paper => paper.id === id);
         if (!item) return null;
-        return <article key={id}><p className="source-line">{item.venue} · {item.year}</p><h3>{item.title}</h3>
+        return <article key={id}><p className="source-line">{item.venue}{item.year && ` · ${item.year}`}</p><h3>{item.title}</h3>
           <div className="paper-links">{item.links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}</div></article>;
       })}
-    </section>
+    </section>}
   </main>;
 }

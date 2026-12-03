@@ -9,7 +9,7 @@ export default function ProfileIntro() {
       <p>I received my B.Eng. in Computer Science and Technology from Sun Yat-sen University.</p>
       <nav className="profile-links" aria-label="Profile links">
         <a href={'mailto:' + profile.email}>Email</a><a href="/cv/">CV</a>
-        <a href={profile.scholar}>Google Scholar</a><a href={profile.github}>GitHub</a>
+        <a href={profile.github}>GitHub</a>
       </nav>
     </div>
     <a className="portrait" href="https://www.braingate.org/team/zonghan-du/" aria-label="Zonghan Du’s BrainGate profile">

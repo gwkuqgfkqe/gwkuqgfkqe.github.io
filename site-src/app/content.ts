@@ -4,15 +4,14 @@ export const profile = {
   name: 'Zonghan Du',
   email: 'zonghan_du@brown.edu',
   github: 'https://github.com/gwkuqgfkqe',
-  scholar: 'https://scholar.google.com/citations?user=ibxu-yQAAAAJ&hl=en',
   linkedin: 'https://www.linkedin.com/in/zonghan-frank-du',
   updated: 'December 2, 2026',
 };
 
-export const { projects, publications, experience } = records;
+export const { projects, publications, experience, education, honors, skills } = records;
 export const legacyProjects: Record<string, string> = {
   driftfuse: 'gesture-decoding',
-  neuroscribe: 'ss-dmp',
+  neuroscribe: 'eeg-trajectory',
 };
 
 export function projectBySlug(slug: string) {

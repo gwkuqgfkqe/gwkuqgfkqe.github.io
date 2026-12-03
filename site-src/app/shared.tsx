@@ -20,7 +20,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   </button>;
 }
 
-const navLinks = [['Research', '/#research'], ['Publications', '/#publications'], ['Experience', '/#experience'], ['CV', '/cv/']];
+const navLinks = [['Research', '/#research'], ['Publications', '/#publications'], ['Education', '/#education'], ['CV', '/cv/']];
 
 export function SiteHeader() {
   const isHome = usePathname() === '/';
@@ -51,7 +51,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return <footer className="site-footer" id="contact">
-    <span>© 2026 Zonghan Du</span>
+    <span>© 2026 Zonghan Du · Providence, RI</span>
     <a href="mailto:zonghan_du@brown.edu">zonghan_du@brown.edu</a>
     <a href="/privacy/">Privacy</a>
     <a href="https://jonbarron.info/">Layout inspired by Jon Barron</a>
