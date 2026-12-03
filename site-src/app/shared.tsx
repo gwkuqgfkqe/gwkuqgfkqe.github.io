@@ -20,7 +20,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   </button>;
 }
 
-const navLinks = [['Research', '/#research'], ['Publications', '/#publications'], ['Education', '/#education'], ['CV', '/cv/']];
+const navLinks = [['Education', '/#education'], ['Research', '/#research'], ['Publications', '/#publications'], ['CV', '/cv/']];
 
 export function SiteHeader() {
   const isHome = usePathname() === '/';

@@ -4,7 +4,7 @@ export const profile = {
   name: 'Zonghan Du',
   email: 'zonghan_du@brown.edu',
   github: 'https://github.com/gwkuqgfkqe',
-  linkedin: 'https://www.linkedin.com/in/zonghan-frank-du',
+  linkedin: 'https://www.linkedin.com/in/zonghan-frank-du/',
   updated: 'December 2, 2026',
 };
 

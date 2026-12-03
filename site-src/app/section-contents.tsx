@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 const sections = [
-  ['research', 'Research'], ['publications', 'Publications'], ['education', 'Education'],
+  ['about', 'About'], ['swimming', 'Competitive swimming'], ['education', 'Education'],
+  ['research', 'Research'], ['publications', 'Publications'],
   ['recognition', 'Honors & service'], ['skills', 'Skills'], ['brain', 'Interactive brain'],
-  ['swimming', 'Competitive swimming'],
 ];
 
 export default function SectionContents() {
-  const [current, setCurrent] = useState('research');
+  const [current, setCurrent] = useState(sections[0][0]);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -23,7 +23,7 @@ export default function SectionContents() {
       const marker = (toggle.current?.offsetHeight || 0) + 42;
       const latest = chapters.filter(el => el && el.getBoundingClientRect().top <= marker).at(-1);
       const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-      setCurrent(atEnd ? 'swimming' : latest?.id || 'research');
+      setCurrent(atEnd ? sections[sections.length - 1][0] : latest?.id || sections[0][0]);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const observer = new ResizeObserver(schedule);
