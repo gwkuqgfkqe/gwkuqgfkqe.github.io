@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <a href="/">Home</a><span>/</span><span aria-current="page">Privacy</span>
       </nav>
       <h1>Privacy</h1>
-      <p>This website has visitor analytics disabled. It does not set analytics cookies or send page views to a visitor counter.</p>
+      <p>The homepage uses <a href="https://feed-pulse.com/">FeedPulse</a> to show visit counts by country. When you open the homepage, your browser contacts FeedPulse, which receives your IP address and can use it to estimate your location. The request includes the homepage title and path, the referring site’s origin if available, and a random identifier kept in this tab’s session storage. The <a href="/credits/visitor-map.txt">map</a> shows approximate country locations.</p>
       <p>GitHub Pages hosts this site. For information about hosting logs, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
       <p>Questions can be sent to <a href={'mailto:' + profile.email}>{profile.email}</a>.</p>
     </main>

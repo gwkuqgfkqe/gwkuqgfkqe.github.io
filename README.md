@@ -2,7 +2,7 @@
 
 Live site: https://gwkuqgfkqe.github.io/
 
-The repository root contains the static website served by GitHub Pages. The editable Next.js project is in `site-src/`. The site includes research project pages, publication and poster filters, BibTeX citations, a neural alignment demonstration, and the public CV. Visitor analytics are disabled.
+The repository root contains the static website served by GitHub Pages. The editable Next.js project is in `site-src/`. The site includes research project pages, publication and poster filters, BibTeX citations, a neural alignment demonstration, and the public CV. The homepage visitor map displays country-level visit counts from FeedPulse for gwkuqgfkqe.github.io. Map credits are in site-src/public/credits/visitor-map.txt.
 
 ## Updating the site
 

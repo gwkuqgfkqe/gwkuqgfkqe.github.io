@@ -1,0 +1,10 @@
+Visitors around the world
+
+Map artwork, country centroids and visual design adapted from Heejeong (Hazel) Nam's personal website:
+https://hazel-heejeong-nam.github.io/
+https://github.com/hazel-heejeong-nam/hazel-heejeong-nam.github.io
+Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/
+
+The land geometry is Natural Earth 1:110m, public domain. Additional country and territory locations use the public-domain IANA time zone database (zone.tab). The interactive overlay is adapted for this homepage and displays this site's FeedPulse counts.
+
+Manrope is licensed under the SIL Open Font License. See manrope-OFL.txt.
