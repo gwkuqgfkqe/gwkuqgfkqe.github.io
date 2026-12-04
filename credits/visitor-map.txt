@@ -5,6 +5,6 @@ https://hazel-heejeong-nam.github.io/
 https://github.com/hazel-heejeong-nam/hazel-heejeong-nam.github.io
 Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/
 
-The land geometry is Natural Earth 1:110m, public domain. Additional country and territory locations use the public-domain IANA time zone database (zone.tab). The interactive overlay is adapted for this homepage and displays this site's FeedPulse counts.
+The land geometry is Natural Earth 1:110m, public domain. Additional country and territory locations use the public-domain IANA time zone database (zone.tab). The interactive overlay is adapted for this homepage and displays this site's aggregate counts by approximate city, region or country. IP geolocation estimates come from GeoJS (https://www.geojs.io/). City locations and region names use GeoNames (https://www.geonames.org/) under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 Manrope is licensed under the SIL Open Font License. See manrope-OFL.txt.

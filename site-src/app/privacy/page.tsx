@@ -14,7 +14,9 @@ export default function PrivacyPage() {
         <a href="/">Home</a><span>/</span><span aria-current="page">Privacy</span>
       </nav>
       <h1>Privacy</h1>
-      <p>The homepage uses <a href="https://feed-pulse.com/">FeedPulse</a> to show visit counts by country. When you open the homepage, your browser contacts FeedPulse, which receives your IP address and can use it to estimate your location. The request includes the homepage title and path, the referring site’s origin if available, and a random identifier kept in this tab’s session storage. The <a href="/credits/visitor-map.txt">map</a> shows approximate country locations.</p>
+      <h2 id="visitor-map">Visitor map</h2>
+      <p>When you open the homepage, your browser contacts <a href="https://www.geojs.io/">GeoJS</a> to estimate a city or region from your network’s public IP address. The homepage sends the estimated place, coarse coordinates and a random per-page request ID to the map service. The service matches the estimate against <a href="https://www.geonames.org/">GeoNames</a> and counts visits by city, region or country. VPNs and mobile networks can place a visit in a different city.</p>
+      <p>The public map shows place totals. Its database stores those counts and briefly retains request IDs separately to prevent duplicate counts. It does not store visitor IP addresses, browser identifiers or referring pages. With Global Privacy Control or Do Not Track enabled, the homepage only reads the existing totals. <a href="/credits/visitor-map.txt">Map credits</a>.</p>
       <p>GitHub Pages hosts this site. For information about hosting logs, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
       <p>Questions can be sent to <a href={'mailto:' + profile.email}>{profile.email}</a>.</p>
     </main>

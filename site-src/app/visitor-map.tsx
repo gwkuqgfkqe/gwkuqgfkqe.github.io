@@ -1,51 +1,81 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import locations from './visitor-locations.json';
 import { siteOrigin } from './site-config';
 
 const domain = new URL(siteOrigin()).hostname;
-const service = 'https://feed-pulse.com';
-const siteId = 'e94ddce5-3dc7-42f8-84d9-68e786db46d8';
-const countryLocations: Record<string, number[]> = locations;
+const endpoint = 'https://zonghan-du-visitor-map.presentddd.chatgpt.site/v1/map';
 const pixelsPerDegree = 87.85352858672623 * Math.PI / 180;
 
-type Country = { country_code: string; country_name: string; count: number };
-type Stats = { domain: string; total_visits: number; since?: string; countries: Country[] };
+type Place = {
+  key: string; country: string; kind: 'city' | 'region' | 'country' | 'unknown';
+  label: string; lon: number | null; lat: number | null; visits: number;
+};
+type Stats = { total: number; since: string | null; places: Place[] };
+type Hint = { country?: string; region?: string; city?: string; lat?: number; lon?: number };
 
-let registration: Promise<unknown> | undefined;
+function roundedCoordinate(value: unknown, limit: number) {
+  if (typeof value !== 'string' && typeof value !== 'number') return undefined;
+  if (String(value).trim() === '') return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) && Math.abs(n) <= limit ? Math.round(n * 10) / 10 : undefined;
+}
 
-function recordHomepageVisit() {
-  if (window.location.hostname !== domain || registration) return registration;
-
-  let sessionId = crypto.randomUUID();
+async function locationHint(): Promise<Hint> {
   try {
-    const key = 'visitor-map-session';
-    sessionId = sessionStorage.getItem(key) || sessionId;
-    sessionStorage.setItem(key, sessionId);
-  } catch {
-    // The map also works when browser storage is disabled.
+    const response = await fetch('https://get.geojs.io/v1/ip/geo.json', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return {};
+    const geo = await response.json();
+    if (typeof geo.country_code !== 'string' || !/^[A-Z]{2}$/.test(geo.country_code)) return {};
+    return {
+      country: geo.country_code,
+      city: typeof geo.city === 'string' ? geo.city.slice(0, 140) : undefined,
+      region: typeof geo.region === 'string' ? geo.region.slice(0, 140) : undefined,
+      lon: roundedCoordinate(geo.longitude, 180), lat: roundedCoordinate(geo.latitude, 90),
+    };
+  } catch { return {}; }
+}
+
+const options: RequestInit = { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' };
+let visit: Promise<Response> | undefined;
+
+function recordVisit() {
+  if (!visit) {
+    visit = locationHint().then(hint => fetch(endpoint, {
+      ...options, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ id: crypto.randomUUID(), ...hint }), signal: AbortSignal.timeout(10000),
+    }));
   }
-  registration = fetch(service + '/api/track/' + siteId, {
-    method: 'POST',
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ host: domain, landing_page: '/', title: document.title,
-      referrer: document.referrer ? new URL(document.referrer).origin : 'direct', session_id: sessionId }),
-    signal: AbortSignal.timeout(6000),
-  }).catch(() => {});
-  return registration;
+  return visit;
+}
+
+async function loadStats(): Promise<Stats> {
+  const preferences = navigator as Navigator & { globalPrivacyControl?: boolean };
+  const count = window.location.hostname === domain && navigator.doNotTrack !== '1' && !preferences.globalPrivacyControl;
+  let response: Response | undefined;
+  if (count) {
+    try { response = (await recordVisit()).clone(); } catch { /* Read totals even if recording failed. */ }
+  }
+  if (!response?.ok) response = await fetch(endpoint, {...options, signal: AbortSignal.timeout(10000)});
+  if (!response.ok) throw new Error('Visitor statistics unavailable');
+  const stats: Stats = await response.json();
+  if (!Array.isArray(stats.places) || !Number.isSafeInteger(stats.total)) throw new Error('Invalid visitor statistics');
+  return stats;
 }
 
 function describe(stats: Stats) {
-  const count = stats.countries.length;
-  // FeedPulse returns the start of its reporting window, even for a newly added site.
-  const since = stats.since && new Date(Math.max(Date.parse(stats.since), Date.UTC(2026, 11, 4)));
+  const countries = new Set(stats.places.map(p => p.country).filter(Boolean)).size;
+  const since = stats.since ? new Date(stats.since + 'T00:00:00Z') : null;
   const period = since && Number.isFinite(since.getTime())
-    ? ' since ' + since.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    : '';
-  return `${stats.total_visits.toLocaleString('en-US')} recorded visits · ${count} ${count === 1 ? 'country' : 'countries'}${period}`;
+    ? ' since ' + since.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}) : '';
+  return `${stats.total.toLocaleString('en-US')} recorded ${stats.total === 1 ? 'visit' : 'visits'} · ${countries} ${countries === 1 ? 'country' : 'countries'}${period}`;
+}
+
+function placeLabel(place: Place) {
+  const scope = place.kind === 'region' ? ' (region only)' : place.kind === 'country' ? ' (country only)' : '';
+  return `${place.label}${scope}: ${place.visits.toLocaleString('en-US')} ${place.visits === 1 ? 'visit' : 'visits'}`;
 }
 
 export default function VisitorMap() {
@@ -54,41 +84,23 @@ export default function VisitorMap() {
   const [selected, setSelected] = useState('');
 
   useEffect(() => {
-    const controller = new AbortController();
-    async function load() {
-      try {
-        await recordHomepageVisit();
-        if (controller.signal.aborted) return;
-        const response = await fetch(service + '/api/public/site/' + domain, {
-          cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-        });
-        if (!response.ok) throw new Error('Visitor statistics unavailable');
-        const result: Stats = await response.json();
-        if (result.domain !== domain || !Number.isFinite(result.total_visits) || !Array.isArray(result.countries)) {
-          throw new Error('Invalid visitor statistics');
-        }
-        if (!controller.signal.aborted) setStats(result);
-      } catch {
-        if (!controller.signal.aborted) setUnavailable(true);
-      }
-    }
-    void load();
-    return () => controller.abort();
+    let active = true;
+    loadStats().then(result => { if (active) setStats(result); })
+      .catch(() => { if (active) setUnavailable(true); });
+    return () => { active = false; };
   }, []);
 
   return <section id="visitors" aria-labelledby="visitor-heading" className="visitor-map">
     <h2 id="visitor-heading">Visitors around the world</h2>
     <div className="visitor-map-visual">
       <img src="/maps/visitor-world.svg" alt="" width="560" height="280" loading="lazy" />
-      <svg viewBox="0 0 560 280" aria-label="Visitor countries">
-        {stats?.countries.map(country => {
-          const point = countryLocations[country.country_code];
-          if (!point) return null;
-          const label = `${country.country_name || country.country_code}: ${country.count.toLocaleString('en-US')} ${country.count === 1 ? 'visit' : 'visits'}`;
-          return <circle key={country.country_code}
-            cx={280 + point[0] * pixelsPerDegree} cy={135.127933 - point[1] * pixelsPerDegree}
-            r={Math.min(6, 2.7 + Math.sqrt(country.count) * 0.7)}
+      <svg viewBox="0 0 560 280" aria-label="Approximate visitor locations">
+        {stats?.places.map(place => {
+          if (place.lon === null || place.lat === null) return null;
+          const label = placeLabel(place);
+          return <circle key={place.key}
+            cx={280 + place.lon * pixelsPerDegree} cy={135.127933 - place.lat * pixelsPerDegree}
+            r={Math.min(6, 2.7 + Math.sqrt(place.visits) * 0.7)}
             tabIndex={0} aria-label={label} onFocus={() => setSelected(label)}
             onClick={() => setSelected(label)} onBlur={() => setSelected('')}
             onKeyDown={e => { if (e.key === 'Escape') setSelected(''); }}>
@@ -101,7 +113,10 @@ export default function VisitorMap() {
     <p className="visitor-map-summary" aria-live="polite">
       {stats ? describe(stats) : unavailable ? 'Visit counts are temporarily unavailable.' : 'Loading visit counts…'}
     </p>
-    <a className="visitor-map-credit" href={service + '/site/' + domain + '/traffic'}
-      target="_blank" rel="noopener noreferrer">via FeedPulse</a>
+    {stats && stats.places.length > 0 && <details className="visitor-map-locations">
+      <summary>View locations</summary>
+      <ul>{stats.places.map(place => <li key={place.key}>{placeLabel(place)}</li>)}</ul>
+    </details>}
+    <a className="visitor-map-credit" href="/privacy/#visitor-map">About this map</a>
   </section>;
 }
