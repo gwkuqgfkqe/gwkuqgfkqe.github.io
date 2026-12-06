@@ -1,5 +1,5 @@
 import ProfileIntro from './profile-intro';
-import VisitorMap from './visitor-map';
+import VisitorCounter from './visitor-counter';
 import SectionContents from './section-contents';
 import './homepage.css';
 import PublicationList from './publication-list';
@@ -65,7 +65,7 @@ export default function Portfolio() {
             <dt>{skill.name}</dt><dd>{skill.items}</dd>
           </div>)}</dl>
         </section>
-        <VisitorMap />
+        <VisitorCounter />
       </div>
     </div>
   </main>;
