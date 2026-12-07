@@ -8,56 +8,83 @@
 
 .site-main {
   --display: Spectral, Georgia, serif;
-  --research: #245853;
-  --academic: #763943;
-  --personal: #245886;
-  --ink: #21292b;
-  --muted: #566166;
-  --line: #d7dedc;
-  --link: #18564f;
+  --research: #24554e;
+  --academic: #773849;
+  --personal: #36576d;
+  --ink: #252522;
+  --muted: #585c58;
+  --line: #d8d8d0;
+  --link: #174f79;
+  --link-hover: #843648;
   width: min(1072px, calc(100% - 64px));
   color: var(--ink);
 }
 
 .site-main .profile-intro {
   grid-template-columns: minmax(0, 1fr) minmax(110px, 150px);
-  gap: 20px 32px;
-  padding: clamp(22px, 3vw, 38px) 0 32px;
+  gap: 24px 32px;
+  padding: clamp(24px, 3vw, 38px) 0 36px;
   border-top: 4px solid var(--academic);
 }
 
 .site-main .profile-text {max-width: 67ch}
 .site-main .profile-text h1 {
   margin: 0 0 16px;
-  color: #192727;
-  font: 500 clamp(40px, 5vw, 59px)/1.04 var(--display);
+  color: #25241f;
+  font: 500 clamp(44px, 5.3vw, 66px)/1.04 var(--display);
   letter-spacing: -.04em;
   text-align: left;
 }
 .intro-columns {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.3vw, 54px);
 }
 .intro-columns h2 {
   color: var(--research);
-  font: 500 25px/1.2 var(--display);
+  font: 500 clamp(26px, 2.4vw, 31px)/1.14 var(--display);
   letter-spacing: -.025em;
   margin-bottom: 8px;
 }
+.intro-columns #swimming {
+  border-inline-start: 2px solid #cedbe1;
+  padding-inline-start: clamp(16px, 2.2vw, 28px);
+  align-self: start;
+}
 .intro-columns #swimming h2 {color: var(--personal)}
-.intro-columns p {line-height: 1.56}
+.intro-columns strong {color: var(--research); font-weight: 700}
+.intro-columns #swimming strong {color: #334e60}
+.intro-columns a {font-weight: 700}
+.intro-columns p {line-height: 1.63}
 .intro-columns p + p {margin-top: 8px}
-.site-main .profile-links {justify-content: flex-start; margin-top: 16px}
-.site-main .portrait {margin: 0; width: 100%; max-width: 150px; justify-self: end}
+.site-main .profile-links {justify-content: flex-start; align-items: center; gap: 4px 18px; margin-top: 12px}
+.site-main .profile-links a {font-size: 15px; font-weight: 700; padding-block: 5px}
+.site-main .profile-links a + a::before {content: none}
+.site-main :is(.intro-columns, .profile-links, .research-entry h5, .paper h4) a,
+.site-main + .site-footer a {
+  color: var(--link, #174f79);
+  text-decoration: underline;
+  text-decoration-color: #6c8799;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+  text-decoration-skip-ink: auto;
+}
+.site-main :is(.intro-columns, .profile-links, .research-entry h5, .paper h4) a:hover,
+.site-main + .site-footer a:hover {
+  color: var(--link-hover, #843648);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.site-main .portrait {margin: 0; width: 100%; max-width: 136px; justify-self: end; border-radius: 50%}
+.site-main .portrait img {outline: 1px solid #d8d8d0; outline-offset: 4px}
 
 .academic-layout {
   display: grid;
   grid-template-columns: 172px minmax(0, 1fr);
   gap: clamp(32px, 5vw, 76px);
   align-items: start;
-  padding-top: 36px;
+  padding-top: 32px;
   border-top: 1px solid var(--line);
 }
 .chapter-column {min-width: 0}
@@ -78,7 +105,7 @@
 .section-contents ul {list-style: none; padding: 0}
 .section-contents a {
   display: block;
-  padding: 7px 10px 7px 13px;
+  padding: 8px 10px 8px 13px;
   border-left: 2px solid var(--line);
   color: #455155;
   font-size: 15px;
@@ -88,7 +115,7 @@
 .section-contents a[aria-current="location"] {
   border-color: var(--accent, var(--research));
   color: var(--accent, var(--research));
-  background: #f2f5f4;
+  background: #f0f3ef;
   font-weight: 700;
 }
 .contents-toggle {display: none}
@@ -105,17 +132,17 @@
 
 .chapter-column .chapter-heading {
   position: relative;
-  margin: 0 0 23px;
-  border-top: 1px solid #b8c3c0;
-  padding-top: 14px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid #c8cec7;
+  padding-bottom: 9px;
 }
 .chapter-column .chapter-heading::before {
   content: '';
   position: absolute;
-  top: -2px;
+  bottom: -1px;
   left: 0;
-  width: 58px;
-  height: 3px;
+  width: 44px;
+  height: 2px;
   background: var(--accent);
 }
 .chapter-column .chapter-heading h2 {
@@ -124,10 +151,13 @@
   letter-spacing: -.035em;
 }
 .chapter-column .group-title {
-  padding-bottom: 7px;
+  padding: 6px 10px;
+  border: 0;
+  border-inline-start: 3px solid #78948a;
+  background: #f1f4f0;
   color: var(--research);
   font: 700 13px/1.45 var(--sans);
-  letter-spacing: .09em;
+  letter-spacing: .075em;
   text-transform: uppercase;
 }
 .chapter-column .research-period + .research-period {margin-top: 31px}
@@ -135,8 +165,8 @@
 .chapter-column .research-appointment:last-child {margin-bottom: 0}
 .chapter-column .appointment-heading {column-gap: 12px}
 .chapter-column .appointment-heading h4, .chapter-column .appointments h3 {
-  color: var(--ink);
-  font-size: 20px;
+  color: #38332f;
+  font-size: clamp(20px, 1.85vw, 23px);
   line-height: 1.25;
 }
 .chapter-column .appointment-heading span, .chapter-column .appointments article > span {
@@ -144,12 +174,55 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.chapter-column .role {margin-top: 3px}
+.chapter-column .appointments h3 {color: var(--academic)}
+.chapter-column .appointments article p:first-of-type {font-weight: 700}
+.chapter-column .appointments article p + p {color: var(--muted)}
+.chapter-column .role {margin-top: 3px; font-weight: 700; color: #464942}
+.chapter-column .research-heading button,
+.chapter-column .research-entry summary {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
 .chapter-column .research-entry {padding-top: 15px}
 .chapter-column .research-entry p {margin: 4px 0; line-height: 1.52}
-.chapter-column .research-entry h5, .chapter-column .paper h4 {font-size: 17px}
+.chapter-column .research-entry h5, .chapter-column .paper h4 {font-size: 18px; line-height: 1.4}
+.chapter-column .paper {grid-template-columns: 44px minmax(0, 1fr); padding-block: 16px}
+.chapter-column .paper .authors {margin-top: 4px}
+.chapter-column .paper .authors strong {color: var(--academic)}
+.chapter-column .paper-venue {margin-top: 2px; color: var(--muted)}
+.chapter-column .pub-controls {gap: 8px 12px; align-items: center}
+.chapter-column .pub-tabs {align-items: center; gap: 5px}
+.chapter-column .pub-tabs button, .chapter-column .pub-controls select {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid #b5bfb9;
+  border-radius: 5px;
+  background: white;
+  color: #394b43;
+  font-size: 14px;
+}
+.chapter-column .pub-tabs button:hover {background: #edf2ee}
+.chapter-column .pub-tabs button[aria-pressed="true"] {
+  color: white; background: var(--research); border-color: var(--research);
+  text-decoration: none; font-weight: 700;
+}
+.chapter-column .paper-links {gap: 5px 8px; align-items: flex-start; margin-top: 8px}
+.chapter-column .paper-links :is(a, summary) {
+  display: inline-flex; align-items: center; width: fit-content; min-height: 26px;
+  padding: 2px 8px; border-radius: 4px;
+  background: #eef3f7; color: #264f6b; font: 700 13px/1.3 var(--sans);
+}
+.chapter-column .paper-links [data-resource="code"] {background: #eaf2eb; color: #28533c}
+.chapter-column .paper-links summary {display: list-item; background: #f2eeea; color: #5b493e}
+.chapter-column .paper-links :is(a, summary):hover {text-decoration: underline; text-underline-offset: 2px}
+.chapter-column .paper-links .citation {margin-top: 8px}
+.chapter-column .skill-list ul {display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 7px; list-style: none; padding: 0}
+.chapter-column .skill-list li {padding: 2px 8px; border-radius: 3px; background: #f3f1ec; color: #47443d; font-size: 14px}
+.chapter-column .skill-list dt {padding-top: 2px; color: var(--academic)}
 .chapter-column .paper + .paper {border-top: 1px solid #e8ebea}
-.chapter-column .paper-year {color: var(--research); font-weight: 700}
+.chapter-column .paper-year {color: var(--academic); font-weight: 700; font-size: 15px}
 .chapter-column .appointments article + article {border-top: 1px solid var(--line); padding-top: 14px}
 .chapter-column .awards li {padding-left: 3px; margin-bottom: 6px}
 .chapter-column .awards li::marker {color: var(--academic)}
@@ -166,7 +239,7 @@
   .academic-layout {display: block; padding-top: 0; border: 0}
   .site-main .profile-intro {padding-bottom: 28px}
   .intro-columns {grid-template-columns: minmax(0, 1fr); gap: 18px}
-  .intro-columns #swimming {scroll-margin-top: 12px}
+  .intro-columns #swimming {scroll-margin-top: 12px; padding-inline-start: 16px}
   .section-contents {
     z-index: 5;
     top: 0;

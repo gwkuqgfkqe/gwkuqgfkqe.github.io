@@ -40,7 +40,7 @@ function PaperEntry({ paper }: { paper: Paper }) {
       </span>)}</p>
       <p className="paper-venue">{venueLine}</p>
       <div className="paper-links">
-        {paper.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+        {paper.links.map(link => <a key={link.href} href={link.href} data-resource={link.label === 'Code' ? 'code' : 'publication'}>{link.label}</a>)}
         {projectUrl && <a href={projectUrl}>Research details</a>}
         <details><summary>BibTeX</summary><div className="citation"><pre>{citation}</pre>
           <CopyButton label="Copy citation" text={citation}/></div></details>

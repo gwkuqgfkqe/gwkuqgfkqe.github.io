@@ -62,7 +62,8 @@ export default function Portfolio() {
         <section className="chapter" id="skills">
           <header className="chapter-heading"><h2>Skills</h2></header>
           <dl className="skill-list">{skills.map(skill => <div key={skill.name}>
-            <dt>{skill.name}</dt><dd>{skill.items}</dd>
+            <dt>{skill.name}</dt>
+            <dd><ul aria-label={skill.name}>{skill.items.split(', ').map(item => <li key={item}>{item}</li>)}</ul></dd>
           </div>)}</dl>
         </section>
         <VisitorCounter />
