@@ -21,9 +21,9 @@ export default function ProfileIntro() {
       </section>
       <section id="swimming" aria-labelledby="swimming-title">
         <h2 id="swimming-title">Competitive swimming</h2>
-        <p>I took up competitive swimming in fifth grade and trained with Coach Zhao Liang through high school. At sixteen, I spent more than four months training with the <a href="https://www.olympedia.org/affiliations/13352">Guangdong Provincial Swimming Team</a> under Coach Yu Jingang. Back then, I dreamed of swimming at the Olympics.</p>
+        <p>I took up competitive swimming in fifth grade and trained with Coach Zhao Liang through high school. At sixteen, I spent more than four months training with the <a href="https://tyj.gd.gov.cn/sjzw_zsdw/content/post_1948988.html">Guangdong Provincial Swimming Team</a> under Coach Yu Jingang. Back then, I dreamed of swimming at the Olympics.</p>
         <p>In 2020, I <strong>placed first in the 200 m freestyle</strong> at China’s national swimming test for university admission. I’m a <strong>National Class I Swimmer</strong> in China.</p>
-        <p>At Sun Yat-sen University, I swam on the team coached by <a href="https://www.sysu.edu.cn/newsen/info/1721/112942.htm">Jiao Liuyang</a>, who won Olympic gold in the women’s 200 m butterfly at London 2012.</p>
+        <p>At Sun Yat-sen University, I swam on the team coached by <a href="https://en.wikipedia.org/wiki/Jiao_Liuyang">Jiao Liuyang</a>, who won Olympic gold in the women’s 200 m butterfly at London 2012.</p>
       </section>
     </div>
   </section>;
