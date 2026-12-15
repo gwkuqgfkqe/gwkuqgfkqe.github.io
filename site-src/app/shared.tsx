@@ -6,12 +6,20 @@ import { usePathname } from 'next/navigation';
 
 export function CopyButton({ text, label }: { text: string; label: string }) {
   const [message, setMessage] = useState('');
-  async function copy() {
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(''), 3000);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  async function copy(event: React.MouseEvent<HTMLButtonElement>) {
+    const citation = event.currentTarget.previousElementSibling;
     try {
       await navigator.clipboard.writeText(text);
       setMessage('Copied');
     } catch {
-      setMessage('Select the citation below to copy it.');
+      if (citation) window.getSelection()?.selectAllChildren(citation);
+      setMessage('Copy the selected citation manually.');
     }
   }
   return <button type="button" className="copy-link" onClick={copy}>
@@ -26,18 +34,28 @@ export function SiteHeader() {
   const isHome = usePathname() === '/';
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    };
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setOpen(false); menu.current?.focus(); }
     };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
     window.addEventListener('keydown', escape);
-    return () => window.removeEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      window.removeEventListener('keydown', escape);
+    };
   }, [open]);
 
   return <>
-    <a className="skip-link" href="#main">Skip to content</a>
-    {!isHome && <header className="site-header"><div className="header-inner">
+    <a className="skip-link" href={isHome ? '#about' : '#main'}>Skip to content</a>
+    {!isHome && <header className="site-header" ref={header}><div className="header-inner">
       <a className="wordmark" href="/">Zonghan Du</a>
       <button ref={menu} className="menu-toggle" type="button" aria-controls="main-nav"
         aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open}

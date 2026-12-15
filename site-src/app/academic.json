@@ -22,9 +22,10 @@
         }
       ],
       "project": "eeg-trajectory",
-      "month": "",
-      "pages": "",
-      "publisher": ""
+      "month": "October",
+      "pages": "4017–4024",
+      "publisher": "IEEE",
+      "doi": "10.1109/smc63593.2026.11788140"
     },
     {
       "id": "embc",
@@ -48,7 +49,8 @@
       "project": "ecog",
       "month": "July",
       "pages": "1–6",
-      "publisher": "IEEE"
+      "publisher": "IEEE",
+      "doi": "10.1109/embc58623.2025.11254206"
     },
     {
       "id": "icassp",
@@ -67,13 +69,14 @@
         },
         {
           "label": "Code",
-          "href": "https://github.com/gwkuqgfkqe/Spatio-temporal-frequency-domain-feature-fusion-encoder"
+          "href": "https://github.com/gwkuqgfkqe/Spatio-temporalfrequency-domain-feature-fusion-encoder"
         }
       ],
       "project": "stfenc",
       "month": "April",
       "pages": "1–5",
-      "publisher": "IEEE"
+      "publisher": "IEEE",
+      "doi": "10.1109/icassp49660.2025.10889278"
     },
     {
       "id": "hbai",
@@ -94,7 +97,34 @@
       "project": "epilepsy-classification",
       "month": "",
       "pages": "312–328",
-      "publisher": "Springer Nature Singapore"
+      "publisher": "Springer Nature Singapore",
+      "doi": "10.1007/978-981-96-4001-0_22"
+    },
+    {
+      "id": "bibm",
+      "title": "TFSICNet: A Neural Feature-based Encoder for Visual and Motor Imagery EEG Data",
+      "year": 2024,
+      "group": "Published & accepted",
+      "venue": "IEEE International Conference on Bioinformatics and Biomedicine (BIBM), workshop",
+      "authors": [
+        "Du, Z.",
+        "Lai, Z."
+      ],
+      "links": [
+        {
+          "label": "Paper",
+          "href": "https://doi.org/10.1109/BIBM62325.2024.10821862"
+        },
+        {
+          "label": "Presentation",
+          "href": "https://video.computer.org/BIBM24/ftBDC1ZnDC0wJsUbp4gg4-B867-ZongHan%20Du.mp4.html"
+        }
+      ],
+      "project": null,
+      "month": "December",
+      "pages": "4142–4149",
+      "publisher": "IEEE",
+      "doi": "10.1109/bibm62325.2024.10821862"
     },
     {
       "id": "cme",
@@ -114,28 +144,8 @@
       "project": "eeg-emotion",
       "month": "November",
       "pages": "24–31",
-      "publisher": "IEEE"
-    },
-    {
-      "id": "bibm",
-      "title": "TFSICNet: A Neural Feature-based Encoder for Visual and Motor Imagery EEG Data",
-      "year": 2024,
-      "group": "Published & accepted",
-      "venue": "IEEE International Conference on Bioinformatics and Biomedicine (BIBM), workshop",
-      "authors": [
-        "Du, Z.",
-        "Lai, Z."
-      ],
-      "links": [
-        {
-          "label": "Presentation",
-          "href": "https://video.computer.org/BIBM24/ftBDC1ZnDC0wJsUbp4gg4-B867-ZongHan%20Du.mp4.html"
-        }
-      ],
-      "project": null,
-      "month": "December",
-      "pages": "4142–4149",
-      "publisher": "IEEE"
+      "publisher": "IEEE",
+      "doi": "10.1109/cme60059.2023.10565389"
     },
     {
       "id": "dynamics-preprint",
@@ -161,7 +171,8 @@
       "project": "ss-dmp",
       "month": "",
       "pages": "",
-      "publisher": ""
+      "publisher": "",
+      "doi": "10.64898/2026.07.25.740738"
     },
     {
       "id": "motor-preprint",
@@ -188,7 +199,8 @@
       "project": "context-audit",
       "month": "",
       "pages": "",
-      "publisher": ""
+      "publisher": "",
+      "doi": "10.64898/2026.08.04.742876"
     },
     {
       "id": "gesture-ms",
@@ -332,7 +344,7 @@
       "id": "gesture-decoding",
       "name": "Stabilizing gesture decoding through contrastive learning of a shared neural latent space",
       "institution": "BrainGate · Brown University",
-      "summary": "Can a decoder recognize the same attempted movement as neural recordings change from one session to the next?",
+      "summary": "Can a decoder recognize the same attempted hand gesture as neural activity changes from one recording session to the next?",
       "paragraphs": [
         [
           "Approach",
@@ -341,10 +353,6 @@
         [
           "Across-session performance",
           "CoDCR achieved the highest mean trial-level macro-F1 on all three tasks, both with and without labeled calibration. Overall macro-F1 was 78.78%, 8.19 percentage points above NoMAD, the strongest baseline. Compared with raw features, CEBRA, and a GRU, the learned representations showed lower relative centroid drift and tighter within-class grouping relative to the distance between classes."
-        ],
-        [
-          "Calibration",
-          "On a ten-class finger task, pretraining followed by calibration with 150 labeled trials (about five minutes) achieved 85.77% macro-F1. Training from scratch with 530 labeled trials achieved 80.20%. These comparisons describe offline decoding for this participant."
         ]
       ],
       "resources": [
@@ -352,12 +360,27 @@
         "gesture-ms"
       ],
       "bullets": [
-        "Developed CoDCR to map neural activity into a stable, low dimensional latent representation space shared across sessions, using supervised contrastive learning to bring same gesture representations closer together and separate different gesture classes.",
-        "Benchmarked CoDCR on intracortical recordings from one BrainGate participant with tetraplegia across three gesture tasks (10–48 classes), achieving the highest mean trial level macro F1 in every task with and without labelled calibration: 78.78% overall, 8.19 percentage points above the strongest baseline NoMAD.",
-        "Demonstrated more stable and separable learned neural representations across all three tasks, with lower relative centroid drift, greater target class compactness relative to class separation, and smaller inter class vector changes than raw features, CEBRA, and GRU.",
-        "Improved calibration data efficiency through source session pretraining: achieved 85.77% macro F1 with 150 labelled trials (5 min), versus 80.20% for training from scratch with 530 trials on a ten class finger task.",
+        "Developed CoDCR to map neural activity into a stable, low-dimensional latent representation space shared across sessions, using supervised contrastive learning to bring representations of the same gesture closer together and separate different gesture classes.",
+        "Benchmarked CoDCR on intracortical recordings from one BrainGate participant with tetraplegia across three gesture tasks (10–48 classes), achieving the highest mean trial-level macro-F1 in every task with and without labeled calibration: 78.78% overall, 8.19 percentage points above the strongest baseline NoMAD.",
+        "Demonstrated more stable and separable learned neural representations across all three tasks, with lower relative centroid drift, greater target-class compactness relative to class separation, and smaller inter-class vector changes than raw features, CEBRA, and GRU.",
+        "Improved calibration data efficiency through source-session pretraining: achieved 85.77% macro-F1 with 150 labeled trials (5 min), versus 80.20% for training from scratch with 530 trials on a ten-class finger task.",
         "Research output: Presented a poster at SfN 2026. Manuscript in preparation for submission to Nature Neuroscience."
-      ]
+      ],
+      "calibration": {
+        "description": "I compared two training strategies offline on the ten-class finger task in this participant. The 150 labeled trials used for calibration after source-session pretraining represent about five minutes of data.",
+        "rows": [
+          {
+            "strategy": "Pretraining followed by calibration",
+            "trials": "150",
+            "macroF1": "85.77%"
+          },
+          {
+            "strategy": "Training from scratch",
+            "trials": "530",
+            "macroF1": "80.20%"
+          }
+        ]
+      }
     },
     {
       "id": "neural-drift",
@@ -379,9 +402,9 @@
       ],
       "bullets": [
         "Analyzed intracortical recordings from a BrainGate2 participant across two sessions separated by 13 months, encompassing 31 individuated finger gestures and 541 shared neural features.",
-        "Applied flow matching to learn a continuous nonlinear velocity field that maps target session neural activity distributions into a reference session representation space.",
-        "Obtained 98.4% nearest centroid classification accuracy after transporting trial averaged neural activity into the reference space, with 97.7% accuracy in the reverse direction.",
-        "Evaluated alignment against CCA and linear interpolation baselines, quantifying gesture specific velocity coherence and inter versus intra class distances to characterize the structure of learned transport trajectories.",
+        "Applied flow matching to learn a continuous nonlinear velocity field that maps neural activity distributions from the target session into a reference session representation space.",
+        "Obtained 98.4% nearest-centroid classification accuracy after transporting trial-averaged neural activity into the reference space, with 97.7% accuracy in the reverse direction.",
+        "Evaluated alignment against CCA and linear interpolation baselines, quantifying gesture-specific velocity coherence and between-class and within-class distances to characterize the structure of learned transport trajectories.",
         "Research output: Co-authored a poster at SfN 2026."
       ]
     },
@@ -405,10 +428,10 @@
         "seeg-ms"
       ],
       "bullets": [
-        "Developed a reproducible, within participant decoding pipeline for 30 participants, analyzing spectral power using time averaged, time resolved, and temporal generalization approaches.",
-        "Benchmarked classical machine learning and deep neural networks, including LDA, SVMs, tree ensembles, CNNs, and GRUs, using matched trial level cross validation and preprocessing fitted only on the training data.",
-        "Designed a nested CV adaptive feature selection procedure to control dimensionality relative to training sample size; evaluated its effects on generalization through paired model comparisons and permutation testing.",
-        "Demonstrated above chance decoding from activity within the second preceding decisions (cluster corrected p = .0099); investigated regional and frequency contributions through ablation, held out permutation importance, and participant level analyses.",
+        "Developed a reproducible, within-participant decoding pipeline for 30 participants, analyzing spectral power using time-averaged, time-resolved, and temporal generalization approaches.",
+        "Benchmarked classical machine learning and deep neural networks, including LDA, SVMs, tree ensembles, CNNs, and GRUs, using matched trial-level cross-validation and preprocessing fitted only on the training data.",
+        "Designed a nested cross-validation procedure for adaptive feature selection to control dimensionality relative to training sample size; evaluated its effects on generalization through paired model comparisons and permutation testing.",
+        "Demonstrated above-chance decoding from activity within the second preceding decisions (cluster-corrected p = .0099); investigated regional and frequency contributions through ablation, held-out permutation importance, and participant-level analyses.",
         "Research output: Co-authored a poster at SfN 2026. Manuscript in preparation for submission to Nature Communications."
       ]
     },
@@ -420,9 +443,9 @@
       "resources": [],
       "name": "Cross-Modal Representation Learning for ECoG and Movement Signals",
       "bullets": [
-        "Developed a cross modal framework that jointly modeled electrocorticogram (ECoG) and wrist movement signals in a shared latent space, using an RNN encoder to estimate latent distributions from neural and kinematic inputs.",
-        "Applied contrastive learning to improve alignment between ECoG and motion representations, strengthening cross modal correspondence and enhancing motor intention decoding.",
-        "Built an end to end architecture that supported both decoding and cross modal signal generation, improving efficiency, interpretability, and suitability for real time BCI applications."
+        "Developed a cross-modal framework that jointly modeled electrocorticogram (ECoG) and wrist movement signals in a shared latent space, using an RNN encoder to estimate latent distributions from neural and kinematic inputs.",
+        "Applied contrastive learning to improve alignment between ECoG and motion representations, strengthening cross-modal correspondence and enhancing motor intention decoding.",
+        "Built an end-to-end architecture that supported both decoding and cross-modal signal generation, improving efficiency, interpretability, and suitability for real-time BCI applications."
       ]
     },
     {
@@ -436,7 +459,7 @@
           "I modeled four motor phases (rest, flexion, hold, and extension) and used the estimated phase probabilities to combine linear dynamical systems for trajectory prediction across six gestures. Mean squared error was 0.068, compared with 0.167 for the RNN baseline."
         ],
         [
-          "Related work",
+          "Cross-modal learning",
           "I also developed a cross-modal framework for wrist movement and ECoG, using a recurrent encoder and contrastive learning to align neural and kinematic representations."
         ]
       ],
@@ -444,10 +467,10 @@
         "embc"
       ],
       "bullets": [
-        "Designed a two layer neural decoder that integrated a Hidden Markov Model (HMM) with state specific Linear Dynamical Systems (LDS) to model continuous hand gestures from epidural ECoG signals.",
-        "Implemented HMM based motor phase decoding (rest, flexion, hold, extension) from spectral features and used mixture of experts LDS modules to generate finger trajectory predictions across six gestures.",
-        "Developed a probabilistic state fusion mechanism that dynamically weighted LDS predictions using HMM output probabilities, enabling robust real time neural decoding.",
-        "Achieved an MSE of 0.068 versus 0.167 for an RNN baseline (~59% reduction), improving decoder stability in real time settings.",
+        "Designed a two-layer neural decoder that integrated a Hidden Markov Model (HMM) with state-specific Linear Dynamical Systems (LDS) to model continuous hand gestures from epidural ECoG signals.",
+        "Implemented HMM-based motor phase decoding (rest, flexion, hold, extension) from spectral features and used mixture-of-experts LDS modules to generate finger trajectory predictions across six gestures.",
+        "Developed a probabilistic state fusion mechanism that dynamically weighted LDS predictions using HMM output probabilities, enabling robust real-time neural decoding.",
+        "Achieved an MSE of 0.068 versus 0.167 for an RNN baseline (~59% reduction), improving decoder stability in real-time settings.",
         "Research output: Accepted at EMBC 2025."
       ]
     },
@@ -470,7 +493,7 @@
         "motor-preprint"
       ],
       "bullets": [
-        "Built finger velocity decoders and tested them on held out trials from 38 LINK sessions in one macaque. Adding motor cortical spiking band power to a baseline using the target, starting position, and elapsed trial time improved predictions in every session.",
+        "Built finger velocity decoders and tested them on held-out trials from 38 LINK sessions in one macaque. Adding motor cortical spiking-band power to a baseline using the target, starting position, and elapsed trial time improved predictions in every session.",
         "Found that the preceding 100 ms of measured finger position reduced the benefit of neural input in all 38 sessions. Across 20 prespecified confirmation sessions, the mean reduction in squared prediction error fell from 4.63% to 2.05%.",
         "Tested whether trial pairing mattered by substituting neural residuals from matched trials. Substitution increased prediction error in all 20 confirmation sessions.",
         "Extended the analysis to continuous reaching in two other macaques. In the first test interval on each of 20 recording dates, recent cursor position reduced the gain from neural input in prespecified linear models.",
@@ -497,9 +520,9 @@
       ],
       "bullets": [
         "Reframed continuous neural decoding as stable control inference under an explicit dynamical prior, replacing unconstrained sequence regression with structured trajectory generation.",
-        "Developed a Conv Transformer plus state space DMP decoder that inferred low dimensional movement controls from neural history and rolled them out into smooth, dynamically consistent kinematic trajectories.",
-        "Introduced a behavior derived subject prior learned from training kinematics to personalize decoding and improve robustness without requiring held out neural or behavioral labels.",
-        "Evaluated the model on ECoG and multi session spiking benchmarks, achieving best or tied best decoding accuracy with substantially smoother trajectories; on M2, achieved R² = 0.44, RMSE = 0.70, and MSJ = 1.62, and on MouseTrack, achieved R² = 0.42 and RMSE = 0.72, while degrading more slowly than Transformer, LSTM and Kalman on chronologically held out sessions.",
+        "Developed a Conv Transformer plus state-space DMP decoder that inferred low-dimensional movement controls from neural history and rolled them out into smooth, dynamically consistent kinematic trajectories.",
+        "Introduced a behavior-derived subject prior learned from training kinematics to personalize decoding and improve robustness without requiring held-out neural or behavioral labels.",
+        "Evaluated the model on ECoG and multi-session spiking benchmarks, achieving best or tied-best decoding accuracy with substantially smoother trajectories; on M2, achieved R² = 0.44, RMSE = 0.70, and MSJ = 1.62, and on MouseTrack, achieved R² = 0.42 and RMSE = 0.72, while degrading more slowly than Transformer, LSTM and Kalman on chronologically held-out sessions.",
         "Research output: Preprint on bioRxiv (2026)."
       ]
     },
@@ -518,8 +541,8 @@
         "smc"
       ],
       "bullets": [
-        "Developed an end to end EEG to trajectory framework that combined the STFEnc encoder with an Auto DMP decoder for smooth, dynamically constrained motion generation.",
-        "Predicted compact Auto DMP parameters (RBF weights, goals, and scaling factors) from EEG signals instead of directly regressing trajectory samples, improving robustness and parameter efficiency.",
+        "Developed an end-to-end EEG-to-trajectory framework that combined the STFEnc encoder with an Auto-DMP decoder for smooth, dynamically constrained motion generation.",
+        "Predicted compact Auto-DMP parameters (RBF weights, goals, and scaling factors) from EEG signals instead of directly regressing trajectory samples, improving robustness and parameter efficiency.",
         "Achieved the lowest MSE on both SMR-BCI (3.42) and SignEEG v1.0 (9.24), while also producing the smoothest trajectories (MSJ: 0.82 and 1.95) relative to Transformer, LSTM, RNN, EEGNet, Kalman filter, and direct regression baselines.",
         "Research output: Accepted at SMC 2026."
       ]
@@ -540,8 +563,8 @@
       ],
       "bullets": [
         "Preprocessed EEG data from the BNCI 2014-001 and BNCI 2015-001 Motor Imagery, High Gamma, and Object datasets using MNE-Python, applying ICA and filtering to reduce artifacts and noise.",
-        "Developed the STFEnc neural encoder to capture spatial EEG features, integrating graph convolutional neural networks (GCNNs) and connectome informed priors in PyTorch.",
-        "Extracted time and frequency domain EEG features using convolutional kernels and attention mechanisms.",
+        "Developed the STFEnc neural encoder to capture spatial EEG features, integrating graph convolutional neural networks (GCNNs) and connectome-informed priors in PyTorch.",
+        "Extracted time- and frequency-domain EEG features using convolutional kernels and attention mechanisms.",
         "Achieved 80.78% average accuracy versus 74.24% for EEGNet, improving decoding stability and reliability.",
         "Research output: Accepted at ICASSP 2025."
       ]
@@ -557,8 +580,8 @@
       "name": "Epilepsy Classification and Prediction Using Deep Learning and State-Space Modeling",
       "bullets": [
         "Preprocessed epilepsy EEG data from the CHB-MIT and Helsinki University Hospital (HUH) neonatal epilepsy datasets.",
-        "Developed TSICNet, a deep model that integrated graph convolutional neural networks (GCNNs) and connectome information to extract frequency domain features.",
-        "Applied a Hidden Markov Model (HMM) for classification using neural network derived features as input.",
+        "Developed TSICNet, a deep model that integrated graph convolutional neural networks (GCNNs) and connectome information to extract frequency-domain features.",
+        "Applied a Hidden Markov Model (HMM) for classification using neural network–derived features as input.",
         "Achieved 99.72% average accuracy, improving classification performance and decoder stability.",
         "Research output: Accepted at HBAI 2024."
       ]
@@ -575,7 +598,7 @@
       "bullets": [
         "Developed a BCI data acquisition program tailored to experimental environment and signal quality requirements.",
         "Preprocessed and analyzed EEG data from the SEED emotion recognition dataset, applying filtering, denoising, and feature extraction to improve signal quality and downstream classification performance.",
-        "Developed a CNN-LSTM attention based method to improve EEG signal decomposition and emotion recognition performance.",
+        "Developed a CNN-LSTM attention-based method to improve EEG signal decomposition and emotion recognition performance.",
         "Research output: Accepted at CME 2023."
       ]
     }
@@ -593,7 +616,8 @@
         "gesture-decoding",
         "neural-drift"
       ],
-      "ongoing": true
+      "ongoing": true,
+      "advisorUrl": "https://engineering.brown.edu/people/john-simeral"
     },
     {
       "institution": "Massachusetts General Hospital",
@@ -606,7 +630,8 @@
       "projects": [
         "seeg"
       ],
-      "ongoing": true
+      "ongoing": true,
+      "advisorUrl": "https://www.massgeneralbrigham.org/en/doctors/h/todd-herrington-3010223"
     },
     {
       "institution": "Tsinghua Laboratory of Neural Engineering (THNE)",
@@ -680,14 +705,29 @@
     }
   ],
   "honors": [
-    "Brown University Pathway to Ph.D. Summer Research Stipend ($5,000), 2026",
-    "IEEE SMC Student and Young Professional Travel Grant ($600), 2026",
-    "Excellent Bachelor’s Degree Project, Sun Yat-sen University, 2024",
-    "Invited Reviewer, Journal of Neural Engineering, 2026",
-    "Invited Reviewer, ICASSP 2026",
-    "Invited Reviewer, ICME 2025 and 2026",
-    "First place in the 200m freestyle at the National Swimming Specialized Admission Exam in China, 2020",
-    "National Class I Swimmer (China)"
+    {
+      "name": "Awards & funding",
+      "items": [
+        "Brown University Pathway to Ph.D. Summer Research Stipend ($5,000), 2026",
+        "IEEE SMC Student and Young Professional Travel Grant ($600), 2026",
+        "Excellent Bachelor’s Degree Project, Sun Yat-sen University, 2024"
+      ]
+    },
+    {
+      "name": "Peer review",
+      "items": [
+        "Invited Reviewer, Journal of Neural Engineering, 2026",
+        "Invited Reviewer, ICASSP 2026",
+        "Invited Reviewer, ICME 2025 and 2026"
+      ]
+    },
+    {
+      "name": "Swimming",
+      "items": [
+        "First place in the 200 m freestyle at the National Swimming Specialized Admission Exam in China, 2020",
+        "National Class I Swimmer (China)"
+      ]
+    }
   ],
   "skills": [
     {
