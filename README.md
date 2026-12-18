@@ -2,7 +2,7 @@
 
 Live site: https://gwkuqgfkqe.github.io/
 
-The repository root contains the static website served by GitHub Pages. The editable Next.js project is in `site-src/`. The site includes research project pages, publication and poster filters, BibTeX citations, a neural alignment demonstration, and the public CV. The private owner-only visitor map aggregates approximate IP locations by city, with region and country fallbacks. GeoJS supplies the estimate and a separate counter resolves it against GeoNames. Map credits are in site-src/public/credits/visitor-map.txt.
+The repository root contains the static website served by GitHub Pages. The editable Next.js project is in `site-src/`. The site includes research project pages, publication and poster filters, BibTeX citations, a neural alignment demonstration, and the public CV. The owner-only visitor dashboard shows cumulative counts and 90 days of new homepage visits. GeoJS and Cloudflare supply approximate location and network information. A separate counter assigns the receipt time, resolves places against GeoNames and restricts access to the owner. No public route serves the statistics. Map credits are in site-src/public/credits/visitor-map.txt.
 
 ## Updating the site
 
